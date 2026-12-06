@@ -1,42 +1,146 @@
 @extends('layouts.public')
 
+@section('title', 'Place Your Order')
+
 @section('content')
+
+<style>
+.product-card {
+    border-radius: 14px;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.product-image {
+    height: 160px;
+    object-fit: cover;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+}
+
+.total-card {
+    border-radius: 14px;
+}
+</style>
+
 <div class="container my-5">
-    <h2 class="mb-4">Place Your Order</h2>
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-bag-check me-2"></i>Place Your Order</h2>
+        <p class="text-muted">Select your preferred products and quantities</p>
+    </div>
 
     @if(session('error'))
         <div class="alert alert-danger">{{ session('error') }}</div>
     @endif
+
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
-    <form action="{{ route('orders.store') }}" method="POST">
+    <form action="{{ route('orders.store') }}" method="POST" id="orderForm">
         @csrf
 
-        <div class="row">
+        <div class="row g-4">
             @foreach($products as $index => $product)
-                <div class="col-md-4 mb-3">
-                    <div class="card h-100">
-                        <img src="{{ asset('images/'.$product['image']) }}" class="card-img-top" alt="{{ $product['name'] }}">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">{{ $product['name'] }}</h5>
-                            <p class="card-text">{{ $product['description'] }}</p>
-                            <p><strong>KES {{ number_format($product['price']) }}</strong></p>
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card product-card h-100 border-0 shadow-sm">
 
-                            <input type="hidden" name="products[{{ $index }}][name]" value="{{ $product['name'] }}">
-                            <input type="hidden" name="products[{{ $index }}][price]" value="{{ $product['price'] }}">
-                            <div class="form-group">
-                                <label>Quantity:</label>
-                                <input type="number" name="products[{{ $index }}][quantity]" value="1" min="0" class="form-control">
-                            </div>
+                    <img src="{{ asset('images/'.$product['image']) }}"
+                         class="card-img-top product-image"
+                         alt="{{ $product['name'] }}">
+
+                    <div class="card-body text-center p-3">
+
+                        <h6 class="fw-bold mb-1">{{ $product['name'] }}</h6>
+
+                        <small class="text-muted d-block mb-2">
+                            {{ $product['description'] }}
+                        </small>
+
+                        <p class="text-success fw-bold mb-2">
+                            KES {{ number_format($product['price']) }}
+                        </p>
+
+                        <input type="hidden" name="products[{{ $index }}][name]" value="{{ $product['name'] }}">
+                        <input type="hidden" name="products[{{ $index }}][price]" value="{{ $product['price'] }}">
+
+                        <div class="mb-2">
+                            <input type="number"
+                                   name="products[{{ $index }}][quantity]"
+                                   value="0"
+                                   min="0"
+                                   class="form-control form-control-sm quantity-input text-center"
+                                   data-price="{{ $product['price'] }}">
                         </div>
+
+                        <small class="fw-semibold">
+                            Subtotal: KES <span class="subtotal">0</span>
+                        </small>
+
                     </div>
                 </div>
+            </div>
             @endforeach
         </div>
 
-        <button type="submit" class="btn btn-success mt-3">Place Order</button>
+        <!-- Total Section -->
+        <div class="card total-card shadow-sm mt-5 border-0">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Total Amount</h5>
+                <h4 class="text-success mb-0">
+                    KES <span id="totalAmount">0</span>
+                </h4>
+            </div>
+        </div>
+
+       <div class="d-grid gap-2 mt-3">
+    
+    <button type="submit" class="btn btn-success py-2 fw-bold">
+        <i class="bi bi-phone me-1"></i> Place Order &amp; Pay with M-Pesa
+    </button>
+
+    <a href="{{ route('my.orders') }}" class="btn btn-outline-primary py-2 fw-semibold">
+        View My Orders
+    </a>
+
+</div>
+
     </form>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    const quantityInputs = document.querySelectorAll('.quantity-input');
+    const totalAmountEl = document.getElementById('totalAmount');
+
+    function updateTotals() {
+        let total = 0;
+        quantityInputs.forEach(input => {
+            const price = parseFloat(input.dataset.price);
+            const qty = parseInt(input.value) || 0;
+            const subtotal = price * qty;
+
+            input.closest('.card-body')
+                 .querySelector('.subtotal')
+                 .textContent = subtotal.toLocaleString();
+
+            total += subtotal;
+        });
+
+        totalAmountEl.textContent = total.toLocaleString();
+    }
+
+    quantityInputs.forEach(input =>
+        input.addEventListener('input', updateTotals)
+    );
+
+});
+</script>
+
 @endsection

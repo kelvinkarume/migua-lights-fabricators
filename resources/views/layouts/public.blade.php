@@ -34,24 +34,26 @@
 
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
-
+ <li class="nav-item">
+                        <a class="nav-link" href="{{ route('company.dashboard') }}">Home</a>
+                    </li>
+                <li class="nav-item">
                 {{-- Guest Links --}}
                 @guest
+
+                <li class="nav-item">
+                        <a class="nav-link" href="{{ route('register') }}">Signup</a>
+                    </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('login') }}">Login</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('register') }}">Signup</a>
-                    </li>
+                    
                 @endguest
 
                
 
                 {{-- Public Links --}}
-                 <li class="nav-item">
-                        <a class="nav-link" href="{{ route('company-dashboard') }}">Home</a>
-                    </li>
-                <li class="nav-item">
+                 
                     <a class="nav-link" href="{{ route('about') }}">About us</a>
                 </li>
                 <li class="nav-item">

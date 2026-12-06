@@ -103,6 +103,11 @@
    class="nav-link {{ request()->routeIs('admin.inventory.*') ? 'active' : '' }}">
     <i class="bi bi-boxes"></i> Inventory
 </a>
+
+            <a href="{{ route('admin.shop.index') }}"
+               class="nav-link {{ request()->routeIs('admin.shop.*') ? 'active' : '' }}">
+                <i class="bi bi-shop-window"></i> My Shop
+            </a>
         </div>
         <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
     @csrf

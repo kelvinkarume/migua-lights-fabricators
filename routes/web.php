@@ -1,4 +1,4 @@
-<?php  
+ <?php  
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -11,6 +11,7 @@ use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\SalaryAdvanceController;
 use App\Http\Controllers\ProductSizeController;
+use App\Http\Controllers\ProductTypeController;
 use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\SalesController;
 use App\Http\Controllers\OrderController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\Admin\PayrollController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ProductionReportController;
 use App\Http\Controllers\Admin\SalesReportController;
+use App\Http\Controllers\Admin\ShopController;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,7 +31,9 @@ use App\Http\Controllers\Admin\SalesReportController;
 */
 
 Route::get('/', fn() => view('home'))->name('home');
-Route::get('/company-dashboard', fn() => view('company-dashboard'))->name('company-dashboard');
+
+Route::get('/company-dashboard', fn() => view('company-dashboard'))->name('company.dashboard');
+
 Route::get('/about', fn() => view('about'))->name('about');
 Route::get('/contact', fn() => view('contact'))->name('contact');
 
@@ -40,15 +44,25 @@ Route::get('/contact', fn() => view('contact'))->name('contact');
 |--------------------------------------------------------------------------
 */
 
-Route::get('/order-check', [OrderController::class, 'checkCustomer'])->name('order.check');
+// Modal phone number check
+Route::post('/customer-check', [OrderController::class, 'checkCustomer'])->name('customer.check');
 
+// Registration
 Route::get('/customer-register', [OrderController::class, 'registerForm'])->name('customer.register');
 Route::post('/customer-register', [OrderController::class, 'register'])->name('customer.store');
 
+// Place order
 Route::get('/place-order', [OrderController::class, 'create'])->name('orders.create');
 Route::post('/place-order', [OrderController::class, 'store'])->name('orders.store');
+Route::post('/payments/mpesa/callback', [OrderController::class, 'mpesaCallback'])
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
+    ->name('payments.mpesa.callback');
 
-Route::get('/my-orders', [OrderController::class, 'myOrders'])->name('orders.my');
+// My orders
+
+Route::get('/my-orders', [OrderController::class, 'myOrders'])->name('my.orders');
+Route::get('/orders/{id}/edit', [OrderController::class, 'edit'])->name('orders.edit');
+Route::delete('/orders/{id}', [OrderController::class, 'destroy'])->name('orders.destroy');
 
 
 /*
@@ -121,6 +135,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/production/sizes/delete/{id}', [ProductSizeController::class, 'delete'])->name('production.sizes.delete');
     Route::get('/production/sizes/load/{typeId}', [ProductSizeController::class, 'loadByType'])->name('production.sizes.load');
 
+    Route::middleware(['role:production_manager'])->group(function () {
+        Route::get('/production/products/create', [ProductTypeController::class, 'create'])->name('production.products.create');
+        Route::post('/production/products', [ProductTypeController::class, 'store'])->name('production.products.store');
+    });
+
     /*
     |--------------------------------------------------------------------------
     | SALES ROUTES
@@ -169,5 +188,6 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/orders/{id}/deliver', [OrderController::class, 'deliver'])->name('admin.orders.deliver');
 
     Route::get('/admin/inventory', [App\Http\Controllers\Admin\InventoryController::class, 'index'])
-    ->name('admin.inventory.index');
+        ->name('admin.inventory.index');
+    Route::get('/shop', [ShopController::class, 'index'])->name('admin.shop.index');
 });

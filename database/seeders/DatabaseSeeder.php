@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
         // ===============================
         // ADMIN USER
         // ===============================
-        User::create([
+        User::updateOrCreate(['national_id' => '10000001'], [
             'name' => 'System Admin',
             'national_id' => '10000001',
             'phone' => '0700000001',
@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
         // ===============================
         // PRODUCTION MANAGER
         // ===============================
-        User::create([
+        User::updateOrCreate(['national_id' => '10000002'], [
             'name' => 'Production Manager',
             'national_id' => '10000002',
             'phone' => '0700000002',
@@ -44,7 +44,7 @@ class DatabaseSeeder extends Seeder
         // ===============================
         // SALES MANAGER
         // ===============================
-        User::create([
+        User::updateOrCreate(['national_id' => '10000003'], [
             'name' => 'Sales Manager',
             'national_id' => '10000003',
             'phone' => '0700000003',

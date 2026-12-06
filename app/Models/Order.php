@@ -14,11 +14,18 @@ class Order extends Model
         'customer_id',
         'products',
         'total_price',
-        'status'
+        'status',
+        'payment_status',
+        'checkout_request_id',
+        'merchant_request_id',
+        'mpesa_receipt_number',
+        'result_code',
+        'result_description',
     ];
 
     protected $casts = [
         'products' => 'array',
+        'total_price' => 'decimal:2',
     ];
 
     public function customer()

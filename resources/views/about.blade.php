@@ -1,317 +1,114 @@
 @extends('layouts.public')
 
 @section('content')
-<a href="{{ route('home') }}" class="btn btn-outline-primary floating-back-btn">
-    <i class="bi bi-arrow-left-circle"></i> Back to Home
-</a>
-
-<!-- AOS Animation CSS -->
-<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-
 <style>
-    body {
-        background: linear-gradient(to right, #f8fbff, #eef3f9);
+    body { background: #f4f8f6; color: #17231d; }
+    .about-shell { max-width: 1160px; }
+    .about-hero { background: linear-gradient(115deg, #173f5f, #286b87 55%, #79b8bf); border-radius: 24px; color: #fff; overflow: hidden; padding: clamp(2rem, 6vw, 5rem); position: relative; }
+    .about-hero:before { border: 1px solid rgba(255,255,255,.2); border-radius: 50%; content: ''; height: 360px; position: absolute; right: -110px; top: -150px; width: 360px; }
+    .about-hero:after { background: rgba(255,255,255,.1); border-radius: 50%; bottom: -90px; content: ''; height: 220px; position: absolute; right: 22%; width: 220px; }
+    .about-hero-content { max-width: 670px; position: relative; z-index: 1; }
+    .about-eyebrow { color: #bde9db; font-size: .75rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .about-hero h1 { font-size: clamp(2.35rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+    .about-hero p { color: rgba(255,255,255,.85); font-size: 1.1rem; max-width: 610px; }
+    .about-logo { background: #fff; border-radius: 16px; box-shadow: 0 14px 35px rgba(8,39,55,.2); height: 78px; object-fit: contain; padding: .5rem; width: 78px; }
+    .about-btn { border-radius: 10px; font-weight: 700; padding: .8rem 1.15rem; }
+    .about-btn-light { background: #fff; color: #173f5f; }
+    .about-btn-light:hover { background: #edf8f3; color: #173f5f; }
+    .about-btn-outline { border-color: rgba(255,255,255,.6); color: #fff; }
+    .about-btn-outline:hover { background: #fff; color: #173f5f; }
+    .about-section-label { color: #177245; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .about-heading { color: #17231d; font-weight: 800; letter-spacing: -.04em; }
+    .about-copy { color: #5d6d65; font-size: 1.05rem; line-height: 1.75; }
+    .about-stat { border-left: 3px solid #d5a72c; padding-left: 1rem; }
+    .about-stat strong { color: #173f5f; display: block; font-size: 1.65rem; }
+    .about-stat span { color: #6c7b73; font-size: .9rem; }
+    .about-service { background: #fff; border: 1px solid #dce8e0; border-radius: 16px; box-shadow: 0 10px 28px rgba(21,55,36,.06); height: 100%; padding: 1.5rem; }
+    .about-icon { align-items: center; background: #e0f2ec; border-radius: 12px; color: #177245; display: inline-flex; height: 46px; justify-content: center; margin-bottom: 1rem; width: 46px; }
+    .about-service h3 { font-size: 1.1rem; font-weight: 750; }
+    .about-service p { color: #6b7a70; font-size: .94rem; line-height: 1.65; margin-bottom: 0; }
+    .about-product-band { background: #eaf3f6; border-radius: 20px; overflow: hidden; }
+    .about-product-image { height: 100%; min-height: 270px; object-fit: cover; width: 100%; }
+    .about-product-list { color: #4d6258; list-style: none; padding: 0; }
+    .about-product-list li { margin-bottom: .75rem; }
+    .about-product-list i { color: #177245; margin-right: .5rem; }
+    .about-cta { background: #173f5f; border-radius: 20px; color: #fff; padding: clamp(1.75rem, 4vw, 3rem); }
+    .about-cta p { color: rgba(255,255,255,.75); }
+    @media (max-width: 767px) {
+        .about-hero { border-radius: 16px; }
+        .about-stat { margin-top: 1rem; }
     }
-
-    .section-title {
-        font-weight: 700;
-        letter-spacing: 1px;
-        color: #0d6efd;
-    }
-
-    .product-card {
-        border: none;
-        border-radius: 15px;
-        overflow: hidden;
-        transition: all 0.4s ease;
-        box-shadow: 0 8px 25px rgba(0,0,0,0.06);
-        background: #ffffff;
-    }
-
-    .product-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 15px 35px rgba(13,110,253,0.15);
-    }
-
-    .product-img {
-        height: 160px;
-        object-fit: cover;
-    }
-
-    .price-tag {
-        font-weight: bold;
-        color: #198754;
-        font-size: 16px;
-    }
-
-    .order-btn {
-        border-radius: 50px;
-        padding: 6px 18px;
-        font-size: 14px;
-        transition: 0.3s ease;
-    }
-
-    .order-btn:hover {
-        transform: scale(1.05);
-    }
-
-    .premium-header {
-        text-align: center;
-        margin-bottom: 40px;
-    }
-
-    .premium-header p {
-        color: #555;
-        max-width: 600px;
-        margin: auto;
-    }
-    .floating-back-btn {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    z-index: 9999;
-    border-radius: 30px;
-    padding: 8px 18px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-    transition: 0.3s ease;
-}
-
-.floating-back-btn:hover {
-    transform: translateY(-2px);
-}
 </style>
 
+<div class="container about-shell py-4 py-lg-5">
+    <section class="about-hero mb-5">
+        <div class="about-hero-content">
+            <img src="{{ asset('images/migua_logo.jpg') }}" alt="Migua Fabricators" class="about-logo mb-4">
+            <div class="about-eyebrow mb-3">About Migua Fabricators</div>
+            <h1 class="mb-3">Building practical solutions for better spaces.</h1>
+            <p class="mb-4">Migua Fabricators brings together dependable fabrication, electrical products, lighting, and installation support for homes, businesses, and building projects.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ route('company.dashboard') }}" class="about-btn about-btn-light btn">Explore products <i class="bi bi-arrow-right ms-1"></i></a>
+                <a href="{{ route('contact') }}" class="about-btn about-btn-outline btn">Talk to Migua <i class="bi bi-chat-dots ms-1"></i></a>
+            </div>
+        </div>
+    </section>
 
-    <div class="premium-header" data-aos="fade-down">
-        <h2 class="section-title">Our Premium Products</h2>
-        <p>
-            Migua Fabricators delivers high-quality electrical and hardware products
-            designed for durability, safety, and long-term performance.
-        </p>
-    </div>
-
-    <div class="row g-4">
-
-        {{-- EXISTING PRODUCTS (UNCHANGED) --}}
-        <!-- Metre Box -->
-        <div class="col-md-3" data-aos="fade-up">
-            <div class="card product-card">
-                <img src="{{ asset('images/metrebox.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Metre Box</h6>
-                    <p class="small">Powder-coated durable meter box for safety.</p>
-                    <div class="price-tag mb-2">KES 3,500</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
+    <section class="mb-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <div class="about-section-label mb-2">Who we are</div>
+                <h2 class="about-heading display-6 mb-3">Made for the work that keeps places running.</h2>
+                <p class="about-copy mb-0">Migua is a practical, quality-minded fabrication and supply business. We help customers find the right electrical and lighting products, while giving projects the reliable components and support they need from planning through installation.</p>
+            </div>
+            <div class="col-lg-5">
+                <div class="row g-3">
+                    <div class="col-6"><div class="about-stat"><strong>Quality</strong><span>Products selected for dependable daily use</span></div></div>
+                    <div class="col-6"><div class="about-stat"><strong>Practical</strong><span>Solutions shaped around real project needs</span></div></div>
+                    <div class="col-6"><div class="about-stat"><strong>Reliable</strong><span>Clear service from enquiry to delivery</span></div></div>
+                    <div class="col-6"><div class="about-stat"><strong>Local</strong><span>A team close to the customers we serve</span></div></div>
                 </div>
             </div>
         </div>
+    </section>
 
-        <!-- Adapter Box -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
-            <div class="card product-card">
-                <img src="{{ asset('images/adapterbox.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Adapter Box</h6>
-                    <p class="small">Strong and reliable electrical distribution box.</p>
-                    <div class="price-tag mb-2">KES 2,000</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
+    <section class="mb-5">
+        <div class="mb-4 text-center">
+            <div class="about-section-label mb-2">What we do</div>
+            <h2 class="about-heading h1 mb-2">Services with a useful outcome</h2>
+            <p class="about-copy mb-0 mx-auto" style="max-width: 650px;">From a single replacement item to a complete project supply list, Migua keeps the process straightforward.</p>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-4"><div class="about-service"><span class="about-icon"><i class="bi bi-tools fs-5"></i></span><h3>Fabrication</h3><p>Strong, functional fabricated products designed for protection, access, and long-term service.</p></div></div>
+            <div class="col-md-4"><div class="about-service"><span class="about-icon"><i class="bi bi-lightbulb fs-5"></i></span><h3>Lighting solutions</h3><p>Indoor, outdoor, decorative, security, and solar lighting to make spaces safer and more useful.</p></div></div>
+            <div class="col-md-4"><div class="about-service"><span class="about-icon"><i class="bi bi-box-seam fs-5"></i></span><h3>Product supply</h3><p>Quality electrical, hardware, and installation products supplied for homes, businesses, and contractors.</p></div></div>
+        </div>
+    </section>
+
+    <section class="about-product-band mb-5">
+        <div class="row g-0 align-items-stretch">
+            <div class="col-lg-5"><img src="{{ asset('images/metrebox.jpg') }}" alt="Migua fabricated electrical products" class="about-product-image"></div>
+            <div class="col-lg-7 p-4 p-lg-5">
+                <div class="about-section-label mb-2">Our product range</div>
+                <h2 class="about-heading h1 mb-3">The essentials for building, powering, and protecting spaces.</h2>
+                <p class="about-copy mb-4">Our range combines products we fabricate with trusted electrical, lighting, security, and installation supplies.</p>
+                <ul class="about-product-list mb-0">
+                    <li><i class="bi bi-check-circle-fill"></i> Meter boxes, adapter boxes, trunking, and wall brackets</li>
+                    <li><i class="bi bi-check-circle-fill"></i> LED bulbs, cooker sockets, and electrical accessories</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Gate lights, solar lighting, floodlights, and indoor fixtures</li>
+                    <li><i class="bi bi-check-circle-fill"></i> CCTV cameras and practical security solutions</li>
+                </ul>
             </div>
         </div>
+    </section>
 
-        <!-- Gate Lights -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-            <div class="card product-card">
-                <img src="{{ asset('images/gatelight.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Gate Lights</h6>
-                    <p class="small">Energy-efficient outdoor lighting solution.</p>
-                    <div class="price-tag mb-2">KES 1,200</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
+    <section class="about-cta d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <div class="about-eyebrow mb-2">Start a conversation</div>
+            <h2 class="h2 mb-2">Have a project in mind?</h2>
+            <p class="mb-0">Tell us what you need and let Migua help you find a dependable way forward.</p>
         </div>
-
-        <!-- Bulbs -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
-            <div class="card product-card">
-                <img src="{{ asset('images/bulbs.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>LED Bulbs</h6>
-                    <p class="small">Bright, energy-saving LED lighting.</p>
-                    <div class="price-tag mb-2">KES 350</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Cooker Socket -->
-        <div class="col-md-3" data-aos="fade-up">
-            <div class="card product-card">
-                <img src="{{ asset('images/cookersocket.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Cooker Socket</h6>
-                    <p class="small">Heavy-duty safe power connection socket.</p>
-                    <div class="price-tag mb-2">KES 950</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Tangit -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
-            <div class="card product-card">
-                <img src="{{ asset('images/tangit.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Tangit</h6>
-                    <p class="small">Strong adhesive for plumbing installations.</p>
-                    <div class="price-tag mb-2">KES 600</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Full Moon -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-            <div class="card product-card">
-                <img src="{{ asset('images/fullmoon.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Full Moon Light</h6>
-                    <p class="small">Stylish modern ceiling illumination.</p>
-                    <div class="price-tag mb-2">KES 1,800</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Solar -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
-            <div class="card product-card">
-                <img src="{{ asset('images/solar.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Solar Lighting</h6>
-                    <p class="small">Eco-friendly solar lighting systems.</p>
-                    <div class="price-tag mb-2">KES 4,500</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        {{-- NEW PRODUCTS ADDED BELOW --}}
-
-        <!-- Solar Floodlights -->
-        <div class="col-md-3" data-aos="fade-up">
-            <div class="card product-card">
-                <img src="{{ asset('images/solarflood.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Solar Floodlights</h6>
-                    <p class="small">High-power outdoor solar floodlights for security and compound lighting.</p>
-                    <div class="price-tag mb-2">KES 6,500</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Half Moon -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
-            <div class="card product-card">
-                <img src="{{ asset('images/halfmoon.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Half Moon Light</h6>
-                    <p class="small">Modern half-moon wall lighting for stylish indoor decor.</p>
-                    <div class="price-tag mb-2">KES 1,500</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Single Pendant -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-            <div class="card product-card">
-                <img src="{{ asset('images/singlependant.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Single Pendant Light</h6>
-                    <p class="small">Elegant hanging light ideal for dining and kitchen areas.</p>
-                    <div class="price-tag mb-2">KES 2,800</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Chandelier -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
-            <div class="card product-card">
-                <img src="{{ asset('images/chandelier.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Chandelier Lighting</h6>
-                    <p class="small">Luxury chandelier lighting for living rooms and halls.</p>
-                    <div class="price-tag mb-2">KES 12,000</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Trunking -->
-        <div class="col-md-3" data-aos="fade-up">
-            <div class="card product-card">
-                <img src="{{ asset('images/trunking.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Trunking</h6>
-                    <p class="small">Durable cable trunking for neat and secure wiring installations.</p>
-                    <div class="price-tag mb-2">KES 750</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Wall Bracket -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
-            <div class="card product-card">
-                <img src="{{ asset('images/wallbracket.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Wall Bracket</h6>
-                    <p class="small">Strong wall mounting brackets for lights and fixtures.</p>
-                    <div class="price-tag mb-2">KES 900</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Pendant -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-            <div class="card product-card">
-                <img src="{{ asset('images/pendant.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Pendant Lighting</h6>
-                    <p class="small">Modern decorative pendant lighting for stylish interiors.</p>
-                    <div class="price-tag mb-2">KES 3,500</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- CCTV Camera -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
-            <div class="card product-card">
-                <img src="{{ asset('images/cctv.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>CCTV Camera</h6>
-                    <p class="small">High-definition security surveillance cameras for homes and businesses.</p>
-                    <div class="price-tag mb-2">KES 5,500</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-    </div>
+        <a href="{{ route('contact') }}" class="about-btn about-btn-light btn flex-shrink-0">Contact Migua <i class="bi bi-arrow-up-right ms-1"></i></a>
+    </section>
 </div>
-
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script>
-    AOS.init({
-        duration: 1000,
-        once: true
-    });
-</script>
-
 @endsection

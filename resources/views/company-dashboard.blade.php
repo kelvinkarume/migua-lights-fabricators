@@ -49,10 +49,16 @@
         padding: 6px 18px;
         font-size: 14px;
         transition: 0.3s ease;
+        background-color: #0d6efd;
+        color: #fff;
+        text-decoration: none;
+        display: inline-block;
+        cursor: pointer;
     }
 
     .order-btn:hover {
         transform: scale(1.05);
+        background-color: #0b5ed7;
     }
 
     .premium-header {
@@ -65,258 +71,125 @@
         max-width: 600px;
         margin: auto;
     }
-    .floating-back-btn {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    z-index: 9999;
-    border-radius: 30px;
-    padding: 8px 18px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-    transition: 0.3s ease;
-}
 
-.floating-back-btn:hover {
-    transform: translateY(-2px);
-}
+    .floating-back-btn {
+        position: fixed;
+        top: 85px;
+        left: 20px;
+        z-index: 9999;
+        border-radius: 30px;
+        padding: 8px 18px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        transition: 0.3s ease;
+    }
+
+    .floating-back-btn:hover {
+        transform: translateY(-2px);
+    }
 </style>
 
-
-    <div class="premium-header" data-aos="fade-down">
-        <h2 class="section-title">Our Premium Products</h2>
-        <p>
-            Migua Fabricators delivers high-quality electrical and hardware products
-            designed for durability, safety, and long-term performance.
-        </p>
-    </div>
-
-    <div class="row g-4">
-
-        {{-- EXISTING PRODUCTS (UNCHANGED) --}}
-        <!-- Metre Box -->
-        <div class="col-md-3" data-aos="fade-up">
-            <div class="card product-card">
-                <img src="{{ asset('images/metrebox.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Metre Box</h6>
-                    <p class="small">Powder-coated durable meter box for safety.</p>
-                    <div class="price-tag mb-2">KES 3,500</div>
-                   <a href="{{ route('order.check', [
-    'name' => 'Metre Box',
-    'price' => 3500
-]) }}" class="btn btn-dark">
-    Order Now
-</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Adapter Box -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
-            <div class="card product-card">
-                <img src="{{ asset('images/adapterbox.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Adapter Box</h6>
-                    <p class="small">Strong and reliable electrical distribution box.</p>
-                    <div class="price-tag mb-2">KES 2,000</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Gate Lights -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-            <div class="card product-card">
-                <img src="{{ asset('images/gatelight.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Gate Lights</h6>
-                    <p class="small">Energy-efficient outdoor lighting solution.</p>
-                    <div class="price-tag mb-2">KES 1,200</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Bulbs -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
-            <div class="card product-card">
-                <img src="{{ asset('images/bulbs.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>LED Bulbs</h6>
-                    <p class="small">Bright, energy-saving LED lighting.</p>
-                    <div class="price-tag mb-2">KES 350</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Cooker Socket -->
-        <div class="col-md-3" data-aos="fade-up">
-            <div class="card product-card">
-                <img src="{{ asset('images/cookersocket.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Cooker Socket</h6>
-                    <p class="small">Heavy-duty safe power connection socket.</p>
-                    <div class="price-tag mb-2">KES 950</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Tangit -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
-            <div class="card product-card">
-                <img src="{{ asset('images/tangit.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Tangit</h6>
-                    <p class="small">Strong adhesive for plumbing installations.</p>
-                    <div class="price-tag mb-2">KES 600</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Full Moon -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-            <div class="card product-card">
-                <img src="{{ asset('images/fullmoon.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Full Moon Light</h6>
-                    <p class="small">Stylish modern ceiling illumination.</p>
-                    <div class="price-tag mb-2">KES 1,800</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Solar -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
-            <div class="card product-card">
-                <img src="{{ asset('images/solar.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Solar Lighting</h6>
-                    <p class="small">Eco-friendly solar lighting systems.</p>
-                    <div class="price-tag mb-2">KES 4,500</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        {{-- NEW PRODUCTS ADDED BELOW --}}
-
-        <!-- Solar Floodlights -->
-        <div class="col-md-3" data-aos="fade-up">
-            <div class="card product-card">
-                <img src="{{ asset('images/solarflood.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Solar Floodlights</h6>
-                    <p class="small">High-power outdoor solar floodlights for security and compound lighting.</p>
-                    <div class="price-tag mb-2">KES 6,500</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Half Moon -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
-            <div class="card product-card">
-                <img src="{{ asset('images/halfmoon.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Half Moon Light</h6>
-                    <p class="small">Modern half-moon wall lighting for stylish indoor decor.</p>
-                    <div class="price-tag mb-2">KES 1,500</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Single Pendant -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-            <div class="card product-card">
-                <img src="{{ asset('images/singlependant.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Single Pendant Light</h6>
-                    <p class="small">Elegant hanging light ideal for dining and kitchen areas.</p>
-                    <div class="price-tag mb-2">KES 2,800</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Chandelier -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
-            <div class="card product-card">
-                <img src="{{ asset('images/chandelier.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Chandelier Lighting</h6>
-                    <p class="small">Luxury chandelier lighting for living rooms and halls.</p>
-                    <div class="price-tag mb-2">KES 12,000</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Trunking -->
-        <div class="col-md-3" data-aos="fade-up">
-            <div class="card product-card">
-                <img src="{{ asset('images/trunking.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Trunking</h6>
-                    <p class="small">Durable cable trunking for neat and secure wiring installations.</p>
-                    <div class="price-tag mb-2">KES 750</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Wall Bracket -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
-            <div class="card product-card">
-                <img src="{{ asset('images/wallbracket.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Wall Bracket</h6>
-                    <p class="small">Strong wall mounting brackets for lights and fixtures.</p>
-                    <div class="price-tag mb-2">KES 900</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Pendant -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-            <div class="card product-card">
-                <img src="{{ asset('images/pendant.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>Pendant Lighting</h6>
-                    <p class="small">Modern decorative pendant lighting for stylish interiors.</p>
-                    <div class="price-tag mb-2">KES 3,500</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- CCTV Camera -->
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
-            <div class="card product-card">
-                <img src="{{ asset('images/cctv.jpg') }}" class="card-img-top product-img">
-                <div class="card-body text-center">
-                    <h6>CCTV Camera</h6>
-                    <p class="small">High-definition security surveillance cameras for homes and businesses.</p>
-                    <div class="price-tag mb-2">KES 5,500</div>
-                    <a href="#" class="btn btn-primary order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-
-    </div>
+<div class="premium-header" data-aos="fade-down">
+    <h2 class="section-title">Our Premium Products</h2>
+    <p>
+        Migua Fabricators delivers high-quality electrical and hardware products
+        designed for durability, safety, and long-term performance.
+    </p>
 </div>
+
+<div class="row g-4">
+    @php
+        $products = [
+            ['name'=>'Metre Box','price'=>3500,'image'=>'metrebox.jpg','description'=>'Powder-coated durable meter box for safety.'],
+            ['name'=>'Adapter Box','price'=>2000,'image'=>'adapterbox.jpg','description'=>'Strong and reliable electrical distribution box.'],
+            ['name'=>'Gate Lights','price'=>1200,'image'=>'gatelight.jpg','description'=>'Energy-efficient outdoor lighting solution.'],
+            ['name'=>'LED Bulbs','price'=>350,'image'=>'bulbs.jpg','description'=>'Bright, energy-saving LED lighting.'],
+            ['name'=>'Cooker Socket','price'=>950,'image'=>'cookersocket.jpg','description'=>'Heavy-duty safe power connection socket.'],
+            ['name'=>'Tangit','price'=>600,'image'=>'tangit.jpg','description'=>'Strong adhesive for plumbing installations.'],
+            ['name'=>'Full Moon Light','price'=>1800,'image'=>'fullmoon.jpg','description'=>'Stylish modern ceiling illumination.'],
+            ['name'=>'Solar Lighting','price'=>4500,'image'=>'solar.jpg','description'=>'Eco-friendly solar lighting systems.'],
+            ['name'=>'Solar Floodlights','price'=>6500,'image'=>'solarflood.jpg','description'=>'High-power outdoor solar floodlights for security and compound lighting.'],
+            ['name'=>'Half Moon Light','price'=>1500,'image'=>'halfmoon.jpg','description'=>'Modern half-moon wall lighting for stylish indoor decor.'],
+            ['name'=>'Single Pendant Light','price'=>2800,'image'=>'singlependant.jpg','description'=>'Elegant hanging light ideal for dining and kitchen areas.'],
+            ['name'=>'Chandelier Lighting','price'=>12000,'image'=>'chandelier.jpg','description'=>'Luxury chandelier lighting for living rooms and halls.'],
+            ['name'=>'Trunking','price'=>750,'image'=>'trunking.jpg','description'=>'Durable cable trunking for neat and secure wiring installations.'],
+            ['name'=>'Wall Bracket','price'=>900,'image'=>'wallbracket.jpg','description'=>'Strong wall mounting brackets for lights and fixtures.'],
+            ['name'=>'Pendant Lighting','price'=>3500,'image'=>'pendant.jpg','description'=>'Modern decorative pendant lighting for stylish interiors.'],
+            ['name'=>'CCTV Camera','price'=>5500,'image'=>'cctv.jpg','description'=>'High-definition security surveillance cameras for homes and businesses.'],
+        ];
+    @endphp
+
+    @foreach($products as $product)
+        <div class="col-md-3" data-aos="fade-up">
+            <div class="card product-card">
+                <img src="{{ asset('images/'.$product['image']) }}" class="card-img-top product-img">
+                <div class="card-body text-center">
+                    <h6>{{ $product['name'] }}</h6>
+                    <p class="small">{{ $product['description'] }}</p>
+                    <div class="price-tag mb-2">KES {{ number_format($product['price']) }}</div>
+                    <button class="order-btn btn" data-bs-toggle="modal" data-bs-target="#checkRegisteredModal">
+                        Order Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    @endforeach
+</div>
+
+<!-- Modal for "Are you registered?" and phone input -->
+<div class="modal fade" id="checkRegisteredModal" tabindex="-1" aria-labelledby="checkRegisteredModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="checkRegisteredModalLabel">Are you registered?</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+       <div class="modal-body text-center" style="color: #0d6efd; font-weight: 600;">
+        <p class="mb-3">Have you registered before?</p>
+        <div class="d-flex justify-content-between">
+            
+          <button class="btn btn-success" id="alreadyRegisteredBtn">Yes</button>
+          <button class="btn btn-warning" id="notRegisteredBtn">No</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Phone Input Modal -->
+<div class="modal fade" id="phoneInputModal" tabindex="-1" aria-labelledby="phoneInputModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form id="phoneCheckForm" method="POST" action="{{ route('customer.check') }}">
+      @csrf
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="phoneInputModalLabel">Enter your phone number</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="text" name="phone_number" class="form-control" placeholder="Enter registered phone" required>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+document.getElementById('alreadyRegisteredBtn').addEventListener('click', function() {
+    var checkModal = new bootstrap.Modal(document.getElementById('phoneInputModal'));
+    checkModal.show();
+});
+
+document.getElementById('notRegisteredBtn').addEventListener('click', function() {
+    window.location.href = "{{ route('customer.register') }}";
+});
+</script>
 
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
-    AOS.init({
-        duration: 1000,
-        once: true
-    });
+    AOS.init({ duration: 1000, once: true });
 </script>
 
 @endsection

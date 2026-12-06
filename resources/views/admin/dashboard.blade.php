@@ -28,7 +28,7 @@
     </div>
 
     {{-- Footer (Simple Text Only) --}}
-    <div class="text-center mt-4">
+    <div class="text-center mt-4">""
         <p class="mb-0 text-success fw-semibold">
             © {{ date('Y') }} Migua Fabricators. All rights reserved.
         </p>

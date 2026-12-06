@@ -47,12 +47,13 @@ class SalesReportController extends Controller
         ->groupBy('product_types.name', 'product_sizes.size')
         ->get();
 
-        // ====== TOTALS (FIXED) ======
+        $normalizedProductName = "LOWER(REPLACE(REPLACE(REPLACE(product_types.name, ' ', ''), '_', ''), '-', ''))";
+
         $totals = (clone $query)->select(
-            DB::raw("SUM(CASE WHEN product_types.name = 'metrebox' THEN sale_details.quantity_sold ELSE 0 END) as metre_total_qty"),
-            DB::raw("SUM(CASE WHEN product_types.name = 'adapterbox' THEN sale_details.quantity_sold ELSE 0 END) as adapter_total_qty"),
-            DB::raw("SUM(CASE WHEN product_types.name = 'metrebox' THEN sale_details.total_amount ELSE 0 END) as metre_total_amount"),
-            DB::raw("SUM(CASE WHEN product_types.name = 'adapterbox' THEN sale_details.total_amount ELSE 0 END) as adapter_total_amount")
+            DB::raw("SUM(CASE WHEN {$normalizedProductName} = 'metrebox' THEN sale_details.quantity_sold ELSE 0 END) as metre_total_qty"),
+            DB::raw("SUM(CASE WHEN {$normalizedProductName} = 'adapterbox' THEN sale_details.quantity_sold ELSE 0 END) as adapter_total_qty"),
+            DB::raw("SUM(CASE WHEN {$normalizedProductName} = 'metrebox' THEN sale_details.total_amount ELSE 0 END) as metre_total_amount"),
+            DB::raw("SUM(CASE WHEN {$normalizedProductName} = 'adapterbox' THEN sale_details.total_amount ELSE 0 END) as adapter_total_amount")
         )->first();
 
         return view('admin.reports.sales', [

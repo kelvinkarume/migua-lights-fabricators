@@ -7,7 +7,7 @@
         <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
             <span>Daily Production Records</span>
             <a href="{{ route('production.dashboard') }}" class="btn btn-light btn-sm">
-                ← Back to Dashboard
+                <i class="bi bi-arrow-left me-1"></i> Dashboard
             </a>
         </div>
 
