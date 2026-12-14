@@ -9,6 +9,8 @@
 
     <div class="card-body">
 
+        <div class="alert alert-info py-2">Values below show movement within the selected period. Net change is not a closing warehouse balance because an opening stock count is not recorded here.</div>
+
         {{-- ================= FILTER FORM ================= --}}
         <form method="GET" action="{{ route('admin.inventory.index') }}" class="row g-3 mb-3">
             <div class="col-md-3">
@@ -45,7 +47,7 @@
                     <th>Total Picked</th>
                     <th>Total Sold</th>
                     <th>Total Returned</th>
-                    <th>Remaining Stock</th>
+                    <th>Net Change in Period</th>
                 </tr>
             </thead>
             <tbody>
@@ -57,7 +59,7 @@
                         <td>{{ $item['picked'] }}</td>
                         <td class="text-danger">{{ $item['sold'] }}</td>
                         <td class="text-success">{{ $item['returned'] }}</td>
-                        <td class="fw-bold {{ $item['remaining'] <= 10 ? 'text-danger' : 'text-success' }}">
+                        <td class="fw-bold {{ $item['remaining'] < 0 ? 'text-danger' : 'text-success' }}">
                             {{ $item['remaining'] }}
                         </td>
                     </tr>

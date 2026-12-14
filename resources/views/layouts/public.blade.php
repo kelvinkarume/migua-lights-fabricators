@@ -3,7 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Migua Fabricators</title>
+    @php($pageTitle = trim($__env->yieldContent('title')) ?: 'Migua Fabricators')
+    @php($pageDescription = trim($__env->yieldContent('description')) ?: 'Explore Migua Fabricators lighting, electrical products, fabrication and customer orders.')
+    <title>{{ $pageTitle }}@if($pageTitle !== 'Migua Fabricators') | Migua Fabricators @endif</title>
+    <meta name="description" content="{{ $pageDescription }}">
+    <meta name="robots" content="@yield('robots', 'index,follow')">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Migua Fabricators">
+    <meta property="og:title" content="{{ $pageTitle }}@if($pageTitle !== 'Migua Fabricators') | Migua Fabricators @endif">
+    <meta property="og:description" content="{{ $pageDescription }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/migua_logo.webp') }}">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"Organization","name":"Migua Fabricators","url":"{{ route('home') }}","logo":"{{ asset('images/migua_logo.webp') }}"}
+    </script>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">

@@ -8,11 +8,12 @@ use Illuminate\Support\Facades\Auth;
 
 class RoleMiddleware
 {
-    public function handle(Request $request, Closure $next, $role)
+    public function handle(Request $request, Closure $next, $role, ...$additionalRoles)
     {
         $user = Auth::user();
 
-        if (!$user || $user->role !== $role) {
+        $allowedRoles = array_merge(explode(',', $role), $additionalRoles);
+        if (!$user || !in_array($user->role, $allowedRoles, true)) {
             abort(403, 'Unauthorized');
         }
 

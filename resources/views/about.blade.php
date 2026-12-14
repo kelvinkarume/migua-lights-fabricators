@@ -1,5 +1,8 @@
 @extends('layouts.public')
 
+@section('title', 'About Migua Fabricators')
+@section('description', 'Learn about Migua Fabricators and our lighting, electrical products, fabrication and installation support.')
+
 @section('content')
 <style>
     body { background: #f4f8f6; color: #17231d; }
@@ -43,7 +46,7 @@
 <div class="container about-shell py-4 py-lg-5">
     <section class="about-hero mb-5">
         <div class="about-hero-content">
-            <img src="{{ asset('images/migua_logo.jpg') }}" alt="Migua Fabricators" class="about-logo mb-4">
+            <picture><source srcset="{{ asset('images/migua_logo.webp') }}" type="image/webp"><img src="{{ asset('images/migua_logo.jpg') }}" alt="Migua Fabricators" class="about-logo mb-4" width="300" height="291" loading="lazy" decoding="async"></picture>
             <div class="about-eyebrow mb-3">About Migua Fabricators</div>
             <h1 class="mb-3">Building practical solutions for better spaces.</h1>
             <p class="mb-4">Migua Fabricators brings together dependable fabrication, electrical products, lighting, and installation support for homes, businesses, and building projects.</p>
@@ -87,7 +90,7 @@
 
     <section class="about-product-band mb-5">
         <div class="row g-0 align-items-stretch">
-            <div class="col-lg-5"><img src="{{ asset('images/metrebox.jpg') }}" alt="Migua fabricated electrical products" class="about-product-image"></div>
+            <div class="col-lg-5"><picture><source srcset="{{ asset('images/metrebox.webp') }}" type="image/webp"><img src="{{ asset('images/metrebox.jpg') }}" alt="Migua fabricated electrical products" class="about-product-image" width="612" height="816" loading="lazy" decoding="async"></picture></div>
             <div class="col-lg-7 p-4 p-lg-5">
                 <div class="about-section-label mb-2">Our product range</div>
                 <h2 class="about-heading h1 mb-3">The essentials for building, powering, and protecting spaces.</h2>

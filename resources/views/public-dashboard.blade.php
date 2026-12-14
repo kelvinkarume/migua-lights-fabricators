@@ -9,7 +9,7 @@
 
         <div class="col-md-6">
             <div class="card">
-                <img src="{{ asset('images/metrebox.jpg') }}" class="card-img-top" alt="Metre Box">
+                <picture><source srcset="{{ asset('images/metrebox.webp') }}" type="image/webp"><img src="{{ asset('images/metrebox.jpg') }}" class="card-img-top" alt="Migua metre box" width="612" height="816" loading="lazy" decoding="async"></picture>
                 <div class="card-body">
                     <h5 class="card-title">Metre Box</h5>
                     <p class="card-text">
@@ -22,7 +22,7 @@
 
         <div class="col-md-6">
             <div class="card">
-                <img src="{{ asset('images/adapterbox.jpg') }}" class="card-img-top" alt="Adapter Box">
+                <picture><source srcset="{{ asset('images/adapterbox.webp') }}" type="image/webp"><img src="{{ asset('images/adapterbox.jpg') }}" class="card-img-top" alt="Migua adapter box" width="786" height="1280" loading="lazy" decoding="async"></picture>
                 <div class="card-body">
                     <h5 class="card-title">Adapter Box</h5>
                     <p class="card-text">

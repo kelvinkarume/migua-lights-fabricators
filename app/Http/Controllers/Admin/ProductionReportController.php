@@ -10,27 +10,31 @@ class ProductionReportController extends Controller
 {
     public function index(Request $request)
     {
-        $filter = $request->filter ?? 'day';
-        $date   = $request->date ?? now()->toDateString();
+        $validated = $request->validate([
+            'filter' => 'nullable|in:day,week,month,year',
+            'date' => 'nullable|date',
+        ]);
+        $filter = $validated['filter'] ?? 'day';
+        $date = Carbon::parse($validated['date'] ?? now()->toDateString());
+        $start = (clone $date)->startOfDay();
+        $end = (clone $date)->endOfDay();
+
+        if ($filter === 'week') {
+            $start = (clone $date)->startOfWeek();
+            $end = (clone $date)->endOfWeek();
+        } elseif ($filter === 'month') {
+            $start = (clone $date)->startOfMonth();
+            $end = (clone $date)->endOfMonth();
+        } elseif ($filter === 'year') {
+            $start = (clone $date)->startOfYear();
+            $end = (clone $date)->endOfYear();
+        }
 
         $baseQuery = DB::table('productions')
             ->join('product_sizes', 'productions.product_size_id', '=', 'product_sizes.id')
             ->join('product_types', 'product_sizes.product_type_id', '=', 'product_types.id');
 
-        // Apply date filters using production_date
-        if ($filter === 'day') {
-            $baseQuery->whereDate('productions.production_date', $date);
-        } elseif ($filter === 'week') {
-            $baseQuery->whereBetween('productions.production_date', [
-                Carbon::parse($date)->startOfWeek(),
-                Carbon::parse($date)->endOfWeek(),
-            ]);
-        } elseif ($filter === 'month') {
-            $baseQuery->whereMonth('productions.production_date', Carbon::parse($date)->month)
-                      ->whereYear('productions.production_date', Carbon::parse($date)->year);
-        } elseif ($filter === 'year') {
-            $baseQuery->whereYear('productions.production_date', Carbon::parse($date)->year);
-        }
+        $baseQuery->whereBetween('productions.production_date', [$start->toDateString(), $end->toDateString()]);
 
         $perSize = (clone $baseQuery)
             ->select(
@@ -53,7 +57,8 @@ class ProductionReportController extends Controller
             'totalMetre'   => $totals->metre_total ?? 0,
             'totalAdapter' => $totals->adapter_total ?? 0,
             'filter'       => $filter,
-            'date'         => $date,
+            'date'         => $date->toDateString(),
+            'periodLabel'  => $start->format('d M Y') . ' to ' . $end->format('d M Y'),
         ]);
     }
 }

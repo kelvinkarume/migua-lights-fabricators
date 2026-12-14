@@ -1,6 +1,8 @@
 @extends('layouts.public')
 
 @section('title', 'Place Your Order')
+@section('description', 'Place a product order with Migua Fabricators.')
+@section('robots', 'noindex,nofollow')
 
 @section('content')
 
@@ -50,9 +52,13 @@
             <div class="col-lg-3 col-md-4 col-sm-6">
                 <div class="card product-card h-100 border-0 shadow-sm">
 
-                    <img src="{{ asset('images/'.$product['image']) }}"
-                         class="card-img-top product-image"
-                         alt="{{ $product['name'] }}">
+                    <picture>
+                        <source srcset="{{ asset('images/'.pathinfo($product['image'], PATHINFO_FILENAME).'.webp') }}" type="image/webp">
+                        <img src="{{ asset('images/'.$product['image']) }}"
+                             class="card-img-top product-image"
+                             alt="{{ $product['name'] }}"
+                             loading="lazy" decoding="async">
+                    </picture>
 
                     <div class="card-body text-center p-3">
 
@@ -66,12 +72,9 @@
                             KES {{ number_format($product['price']) }}
                         </p>
 
-                        <input type="hidden" name="products[{{ $index }}][name]" value="{{ $product['name'] }}">
-                        <input type="hidden" name="products[{{ $index }}][price]" value="{{ $product['price'] }}">
-
                         <div class="mb-2">
                             <input type="number"
-                                   name="products[{{ $index }}][quantity]"
+                                   name="products[{{ $product['id'] }}][quantity]"
                                    value="0"
                                    min="0"
                                    class="form-control form-control-sm quantity-input text-center"

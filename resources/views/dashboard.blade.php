@@ -127,7 +127,11 @@
                                     <td>{{ ucfirst($att->status) }}</td>
                                     <td>
                                         <a href="{{ route('attendance.edit', $att->id ?? '#') }}" class="btn btn-sm btn-primary">Edit</a>
-                                        <a href="{{ route('attendance.delete', $att->id ?? '#') }}" class="btn btn-sm btn-danger">Delete</a>
+                                        <form action="{{ route('attendance.delete', $att->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this attendance record?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                        </form>
                                     </td>
                                 </tr>
                             @endforeach

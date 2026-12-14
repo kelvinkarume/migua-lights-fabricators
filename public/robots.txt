@@ -1,2 +1,11 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /production/
+Disallow: /sales/
+Disallow: /my-orders
+Disallow: /place-order
+Disallow: /customer-register
+Disallow: /customer-check
+Disallow: /payments/

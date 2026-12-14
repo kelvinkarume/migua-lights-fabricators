@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Migua Fabricators</title>
 
     <!-- Bootstrap CSS -->
@@ -81,7 +83,12 @@
 
             <a href="{{ route('admin.amount.received') }}"
                class="nav-link {{ request()->routeIs('admin.amount.received') ? 'active' : '' }}">
-                <i class="bi bi-cash-stack"></i> Amount Received
+                <i class="bi bi-cash-stack"></i> Counter Sales Value
+            </a>
+
+            <a href="{{ route('admin.reports.operations') }}"
+               class="nav-link {{ request()->routeIs('admin.reports.operations') ? 'active' : '' }}">
+                <i class="bi bi-journal-text"></i> Operations Report
             </a>
 
             <a href="{{ route('admin.payroll.index') }}"

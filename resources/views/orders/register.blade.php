@@ -1,5 +1,7 @@
 @extends('layouts.public')
 
+@section('robots', 'noindex,nofollow')
+
 @section('content')
 <div class="container py-5" style="max-width: 500px;">
     <h3 class="mb-4 text-center">Customer Registration</h3>

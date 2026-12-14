@@ -83,20 +83,40 @@ document.getElementById('product_type').addEventListener('change', function() {
     fetch(`/production/sizes/load/${typeId}`)
         .then(res => res.json())
         .then(data => {
-            let html = '';
+            sizesList.replaceChildren();
             if (data.length === 0) {
-                html = '<div class="py-3 text-muted"><i class="bi bi-info-circle me-2"></i>No sizes added yet.</div>';
+                const empty = document.createElement('div');
+                empty.className = 'py-3 text-muted';
+                empty.textContent = 'No sizes added yet.';
+                sizesList.append(empty);
             } else {
                 data.forEach(size => {
-                    html += `
-                        <div class="align-items-center d-flex justify-content-between production-list-item">
-                            <span><i class="bi bi-rulers me-2 text-success"></i><strong>${size.size}</strong></span>
-                            <a href="/production/sizes/delete/${size.id}" class="btn btn-sm btn-outline-danger"
-                               onclick="return confirm('Delete this size?')">Delete</a>
-                        </div>`;
+                    const item = document.createElement('div');
+                    item.className = 'align-items-center d-flex justify-content-between production-list-item';
+                    const label = document.createElement('strong');
+                    label.textContent = size.size;
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = `/production/sizes/${encodeURIComponent(size.id)}`;
+                    form.className = 'd-inline';
+                    form.onsubmit = () => confirm('Delete this size?');
+                    const token = document.createElement('input');
+                    token.type = 'hidden';
+                    token.name = '_token';
+                    token.value = document.querySelector('meta[name="csrf-token"]').content;
+                    const method = document.createElement('input');
+                    method.type = 'hidden';
+                    method.name = '_method';
+                    method.value = 'DELETE';
+                    const button = document.createElement('button');
+                    button.type = 'submit';
+                    button.className = 'btn btn-sm btn-outline-danger';
+                    button.textContent = 'Delete';
+                    form.append(token, method, button);
+                    item.append(label, form);
+                    sizesList.append(item);
                 });
             }
-            sizesList.innerHTML = html;
         });
 });
 </script>

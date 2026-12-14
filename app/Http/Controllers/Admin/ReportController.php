@@ -59,29 +59,33 @@ class ReportController extends Controller
 
    public function amountReceived(Request $request)
 {
-    $filter = $request->filter ?? 'day';
-    $date   = $request->date ?? now()->toDateString();
+    $validated = $request->validate([
+        'filter' => 'nullable|in:day,week,month,year',
+        'date' => 'nullable|date',
+    ]);
+    $filter = $validated['filter'] ?? 'day';
+    $date = Carbon::parse($validated['date'] ?? now()->toDateString());
+    $start = (clone $date)->startOfDay();
+    $end = (clone $date)->endOfDay();
 
-    $query = DB::table('sale_details')
-        ->join('product_sizes', 'sale_details.product_size_id', '=', 'product_sizes.id')
-        ->join('product_types', 'product_sizes.product_type_id', '=', 'product_types.id');
-
-    // Apply filter
-    if ($filter === 'day') {
-        $query->whereDate('sale_details.created_at', $date);
-    } elseif ($filter === 'week') {
-        $query->whereBetween('sale_details.created_at', [
-            Carbon::parse($date)->startOfWeek(),
-            Carbon::parse($date)->endOfWeek(),
-        ]);
+    if ($filter === 'week') {
+        $start = (clone $date)->startOfWeek();
+        $end = (clone $date)->endOfWeek();
     } elseif ($filter === 'month') {
-        $query->whereMonth('sale_details.created_at', Carbon::parse($date)->month)
-              ->whereYear('sale_details.created_at', Carbon::parse($date)->year);
+        $start = (clone $date)->startOfMonth();
+        $end = (clone $date)->endOfMonth();
     } elseif ($filter === 'year') {
-        $query->whereYear('sale_details.created_at', Carbon::parse($date)->year);
+        $start = (clone $date)->startOfYear();
+        $end = (clone $date)->endOfYear();
     }
 
-    // Total amount received
+    $query = DB::table('sale_details')
+        ->join('sales', 'sale_details.sale_id', '=', 'sales.id')
+        ->join('product_sizes', 'sale_details.product_size_id', '=', 'product_sizes.id')
+        ->join('product_types', 'product_sizes.product_type_id', '=', 'product_types.id');
+    $query->whereBetween('sales.sales_date', [$start->toDateString(), $end->toDateString()]);
+
+    // Counter sales value recorded for the selected sales dates.
     $totalAmount = (clone $query)->sum('sale_details.total_amount');
 
     // Breakdown by type and size
@@ -105,6 +109,8 @@ class ReportController extends Controller
 
     $totalMetre = $totals->totalMetre ?? 0;
     $totalAdapter = $totals->totalAdapter ?? 0;
+    $periodLabel = $start->format('d M Y') . ' to ' . $end->format('d M Y');
+    $date = $date->toDateString();
 
     return view('admin.reports.amount_received', compact(
         'totalAmount',
@@ -112,7 +118,8 @@ class ReportController extends Controller
         'totalMetre',
         'totalAdapter',
         'filter',
-        'date'
+        'date',
+        'periodLabel'
     ));
 }
 }

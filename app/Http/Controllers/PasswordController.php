@@ -17,7 +17,7 @@ class PasswordController extends Controller
     {
         $request->validate([
             'current_password' => 'required',
-            'password' => 'required|min:6|confirmed',
+            'password' => 'required|string|min:12|confirmed',
         ]);
 
         if (!Hash::check($request->current_password, Auth::user()->password)) {
@@ -27,6 +27,7 @@ class PasswordController extends Controller
         Auth::user()->update([
             'password' => Hash::make($request->password)
         ]);
+        $request->session()->regenerate();
 
         return redirect('/dashboard')->with('success', 'Password changed successfully');
     }

@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'My Orders')
+@section('robots', 'noindex,nofollow')
 
 @section('content')
 
@@ -60,12 +61,10 @@
                         @endif
                     </td>
                     <td>
-                        <a href="{{ route('orders.edit', $order->id) }}" class="btn btn-sm btn-primary">Edit</a>
-
                         <form action="{{ route('orders.destroy', $order->id) }}" method="POST" style="display:inline-block;" onsubmit="return confirm('Are you sure?');">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            <button type="submit" class="btn btn-sm btn-danger" @disabled($order->status !== 'pending' || $order->payment_status !== 'unpaid')>Delete</button>
                         </form>
 
                     </td>

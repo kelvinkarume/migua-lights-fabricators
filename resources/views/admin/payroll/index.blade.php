@@ -47,8 +47,8 @@
                                     <td>{{ number_format($advance->amount, 2) }}</td>
                                     <td>{{ \Carbon\Carbon::parse($advance->advance_date)->format('d M, Y') }}</td>
                                     <td>
-                                        <a href="{{ route('admin.payroll.approve', $advance->id) }}" class="btn btn-sm btn-success" onclick="return confirm('Approve this advance?')">Approve</a>
-                                        <a href="{{ route('admin.payroll.reject', $advance->id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Reject this advance?')">Reject</a>
+                                        <form method="POST" action="{{ route('admin.payroll.approve', $advance->id) }}" class="d-inline" onsubmit="return confirm('Approve this advance?')">@csrf<button class="btn btn-sm btn-success" type="submit">Approve</button></form>
+                                        <form method="POST" action="{{ route('admin.payroll.reject', $advance->id) }}" class="d-inline" onsubmit="return confirm('Reject this advance?')">@csrf<button class="btn btn-sm btn-danger" type="submit">Reject</button></form>
                                     </td>
                                 </tr>
                             @endforeach

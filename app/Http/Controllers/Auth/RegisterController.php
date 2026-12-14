@@ -30,8 +30,8 @@ class RegisterController extends Controller
             'phone' => 'required|string|unique:users',
             'gender' => 'required',
             'residence' => 'required',
-            'password' => 'required|string|min:6|confirmed',
-            'photo' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'password' => 'required|string|min:12|confirmed',
+            'photo' => 'nullable|image|mimes:jpg,jpeg,png|max:2048|dimensions:max_width=4000,max_height=4000',
         ]);
 
         if ($validator->fails()) {

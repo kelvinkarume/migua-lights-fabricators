@@ -1,15 +1,17 @@
 @extends('layouts.app')
 
 @section('content')
-<h4 class="mb-3">Sales Report</h4>
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div><h4 class="mb-1">Counter Sales Report</h4><p class="text-muted mb-0">Sales are grouped by the recorded sales date. Period: {{ $periodLabel }}</p></div>
+</div>
 
 <form method="GET" class="row g-2 mb-3">
     <div class="col-md-3">
         <select name="filter" class="form-control">
-            <option value="day">Day</option>
-            <option value="week">Week</option>
-            <option value="month">Month</option>
-            <option value="year">Year</option>
+            <option value="day" @selected($filterType === 'day')>Day</option>
+            <option value="week" @selected($filterType === 'week')>Week</option>
+            <option value="month" @selected($filterType === 'month')>Month</option>
+            <option value="year" @selected($filterType === 'year')>Year</option>
         </select>
     </div>
     <div class="col-md-3">

@@ -11,15 +11,20 @@ class InventoryController extends Controller
 {
     public function index(Request $request)
     {
-        $filter = $request->filter ?? 'all';
-        $dateValue = $request->date_value ?? null; // Optional date input
+        $validated = $request->validate([
+            'filter' => 'nullable|in:all,day,week,month,year',
+            'date_value' => 'nullable|date',
+        ]);
+        $filter = $validated['filter'] ?? 'all';
+        $dateValue = $validated['date_value'] ?? null;
 
         $startDate = null;
         $endDate = null;
 
         // -------- DETERMINE DATE RANGE BASED ON FILTER --------
         if ($filter === 'day' && $dateValue) {
-            $startDate = $endDate = Carbon::parse($dateValue);
+            $startDate = Carbon::parse($dateValue)->startOfDay();
+            $endDate = Carbon::parse($dateValue)->endOfDay();
         } elseif ($filter === 'week' && $dateValue) {
             $startDate = Carbon::parse($dateValue)->startOfWeek();
             $endDate   = Carbon::parse($dateValue)->endOfWeek();
@@ -34,7 +39,7 @@ class InventoryController extends Controller
         // -------- PRODUCTIONS --------
         $productionsQuery = DB::table('productions');
         if ($startDate && $endDate) {
-            $productionsQuery->whereBetween('created_at', [$startDate, $endDate]);
+            $productionsQuery->whereBetween('production_date', [$startDate->toDateString(), $endDate->toDateString()]);
         }
         $productions = $productionsQuery
             ->select('product_type_id', 'product_size_id', DB::raw('SUM(quantity) as total_produced'))
@@ -46,7 +51,7 @@ class InventoryController extends Controller
             ->join('sales', 'sale_details.sale_id', '=', 'sales.id');
 
         if ($startDate && $endDate) {
-            $salesDetailsQuery->whereBetween('sales.sales_date', [$startDate, $endDate]);
+            $salesDetailsQuery->whereBetween('sales.sales_date', [$startDate->toDateString(), $endDate->toDateString()]);
         }
 
         $salesDetails = $salesDetailsQuery

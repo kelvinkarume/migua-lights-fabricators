@@ -21,6 +21,7 @@ class Order extends Model
         'mpesa_receipt_number',
         'result_code',
         'result_description',
+        'callback_token_hash',
     ];
 
     protected $casts = [

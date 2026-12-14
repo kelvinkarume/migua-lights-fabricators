@@ -7,7 +7,7 @@ use RuntimeException;
 
 class DarajaService
 {
-    public function stkPush(string $phoneNumber, float|int $amount, string $accountReference, string $description): array
+    public function stkPush(string $phoneNumber, float|int $amount, string $accountReference, string $description, ?string $callbackToken = null): array
     {
         $config = config('services.daraja');
 
@@ -36,6 +36,11 @@ class DarajaService
         $timestamp = now()->format('YmdHis');
         $password = base64_encode($config['shortcode'] . $config['passkey'] . $timestamp);
 
+        $callbackUrl = $config['callback_url'];
+        if ($callbackToken !== null) {
+            $callbackUrl .= (str_contains($callbackUrl, '?') ? '&' : '?') . http_build_query(['token' => $callbackToken]);
+        }
+
         return Http::withToken($token)
             ->acceptJson()
             ->post($config['base_url'] . '/mpesa/stkpush/v1/processrequest', [
@@ -47,7 +52,7 @@ class DarajaService
                 'PartyA' => $this->formatPhoneNumber($phoneNumber),
                 'PartyB' => $config['shortcode'],
                 'PhoneNumber' => $this->formatPhoneNumber($phoneNumber),
-                'CallBackURL' => $config['callback_url'],
+                'CallBackURL' => $callbackUrl,
                 'AccountReference' => $accountReference,
                 'TransactionDesc' => $description,
             ])

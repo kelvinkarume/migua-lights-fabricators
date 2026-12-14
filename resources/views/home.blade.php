@@ -1,5 +1,8 @@
 @extends('layouts.public')
 
+@section('title', 'Lighting and Electrical Products')
+@section('description', 'Discover Migua Fabricators lighting, electrical products and fabrication. Browse our products and place an order online.')
+
 @section('content')
 <style>
     .landing-container {
@@ -99,7 +102,7 @@
 
     <!-- Logo -->
     <div class="landing-logo">
-        <img src="{{ asset('images/migua_logo.jpg') }}" alt="Migua Logo">
+        <picture><source srcset="{{ asset('images/migua_logo.webp') }}" type="image/webp"><img src="{{ asset('images/migua_logo.jpg') }}" alt="Migua Fabricators logo" width="300" height="291" fetchpriority="high"></picture>
     </div>
 
     <!-- Main Text -->

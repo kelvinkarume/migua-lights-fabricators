@@ -7,6 +7,7 @@ use App\Models\Customer;
 use Illuminate\Http\Request;
 use App\Services\DarajaService;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class OrderController extends Controller
 {
@@ -31,6 +32,7 @@ class OrderController extends Controller
                     'id_number' => $customer->id_number,
                     'area_of_residence' => $customer->area_of_residence,
                 ]);
+                $request->session()->regenerate();
 
                 return response()->json([
                     'registered' => true,
@@ -53,6 +55,7 @@ class OrderController extends Controller
                 'id_number' => $customer->id_number,
                 'area_of_residence' => $customer->area_of_residence,
             ]);
+            $request->session()->regenerate();
 
             return redirect()->route('orders.create');
         }
@@ -97,6 +100,7 @@ class OrderController extends Controller
             'id_number' => $customer->id_number,
             'area_of_residence' => $customer->area_of_residence,
         ]);
+        $request->session()->regenerate();
 
         return redirect()->route('orders.create')
             ->with('success', 'Registration successful! You can now place an order.');
@@ -113,8 +117,15 @@ class OrderController extends Controller
                 ->with('error', 'Please register first.');
         }
 
-        $products = [
+        $products = $this->catalog();
 
+        return view('orders.create', compact('products'));
+    }
+
+    /** Server-owned catalog used for both display and order pricing. */
+    private function catalog(): array
+    {
+        return collect([
             ['name'=>'Metre Box','description'=>'Powder-coated durable meter box','price'=>3500,'image'=>'metrebox.jpg'],
             ['name'=>'Adapter Box','description'=>'Strong electrical box','price'=>2000,'image'=>'adapterbox.jpg'],
             ['name'=>'Gate Light','description'=>'Energy-efficient outdoor light','price'=>1200,'image'=>'gatelight.jpg'],
@@ -132,9 +143,7 @@ class OrderController extends Controller
             ['name'=>'Wall Bracket','price'=>900,'image'=>'wallbracket.jpg','description'=>'Strong wall mounting brackets for lights and fixtures.'],
             ['name'=>'Pendant Lighting','price'=>3500,'image'=>'pendant.jpg','description'=>'Modern decorative pendant lighting for stylish interiors.'],
             ['name'=>'CCTV Camera','price'=>5500,'image'=>'cctv.jpg','description'=>'High-definition security surveillance cameras for homes and businesses.'],
-        ];
-
-        return view('orders.create', compact('products'));
+        ])->values()->map(fn ($product, $index) => ['id' => $index] + $product)->all();
     }
 
 
@@ -143,9 +152,9 @@ class OrderController extends Controller
      */
     public function store(Request $request, DarajaService $daraja)
     {
-        $request->validate([
-            'products' => 'required|array',
-            'products.*.quantity' => 'required|integer|min:0',
+        $validated = $request->validate([
+            'products' => 'required|array|max:16',
+            'products.*.quantity' => 'required|integer|min:0|max:1000',
         ]);
 
         if (!session()->has('customer_id')) {
@@ -153,23 +162,25 @@ class OrderController extends Controller
                 ->with('error', 'Please register first.');
         }
 
+        $catalog = collect($this->catalog())->keyBy('id');
         $items = [];
         $total_price = 0;
 
-        foreach ($request->products as $product) {
-
-            if ($product['quantity'] > 0) {
-                $subtotal = $product['price'] * $product['quantity'];
-
-                $items[] = [
-                    'name' => $product['name'],
-                    'quantity' => $product['quantity'],
-                    'price' => $product['price'],
-                    'subtotal' => $subtotal,
-                ];
-
-                $total_price += $subtotal;
+        foreach ($validated['products'] as $productId => $selection) {
+            $product = $catalog->get((int) $productId);
+            $quantity = (int) $selection['quantity'];
+            if (!$product || $quantity < 1) {
+                continue;
             }
+
+            $subtotal = $product['price'] * $quantity;
+            $items[] = [
+                'name' => $product['name'],
+                'quantity' => $quantity,
+                'price' => $product['price'],
+                'subtotal' => $subtotal,
+            ];
+            $total_price += $subtotal;
         }
 
         if (empty($items)) {
@@ -184,12 +195,16 @@ class OrderController extends Controller
             'payment_status' => 'unpaid',
         ]);
 
+        $callbackToken = Str::random(64);
+        $order->update(['callback_token_hash' => hash('sha256', $callbackToken)]);
+
         try {
             $response = $daraja->stkPush(
                 session('phone_number'),
                 $total_price,
                 'Order-' . $order->id,
-                'Migua order payment'
+                'Migua order payment',
+                $callbackToken
             );
 
             $order->update([
@@ -222,9 +237,12 @@ class OrderController extends Controller
     public function mpesaCallback(Request $request)
     {
         $callback = $request->input('Body.stkCallback', []);
+        if (!is_array($callback)) {
+            return response()->json(['ResultCode' => 0, 'ResultDesc' => 'Accepted']);
+        }
         $checkoutRequestId = $callback['CheckoutRequestID'] ?? null;
 
-        if (!$checkoutRequestId) {
+        if (!is_string($checkoutRequestId) || $checkoutRequestId === '') {
             return response()->json(['ResultCode' => 0, 'ResultDesc' => 'Accepted']);
         }
 
@@ -234,9 +252,35 @@ class OrderController extends Controller
             return response()->json(['ResultCode' => 0, 'ResultDesc' => 'Accepted']);
         }
 
+        $callbackToken = $request->query('token');
+        if (!$order->callback_token_hash || !is_string($callbackToken)
+            || !hash_equals($order->callback_token_hash, hash('sha256', $callbackToken))) {
+            Log::warning('Rejected M-Pesa callback with invalid token.', ['order_id' => $order->id]);
+            return response()->json(['ResultCode' => 0, 'ResultDesc' => 'Accepted']);
+        }
+
         $resultCode = (int) ($callback['ResultCode'] ?? 1);
-        $metadata = collect($callback['CallbackMetadata']['Item'] ?? [])
+        $metadataItems = $callback['CallbackMetadata']['Item'] ?? [];
+        $metadata = collect(is_array($metadataItems) ? $metadataItems : [])
+            ->filter(fn ($item) => is_array($item) && isset($item['Name']))
             ->mapWithKeys(fn ($item) => [$item['Name'] => $item['Value'] ?? null]);
+
+        if ($resultCode === 0) {
+            $receipt = $metadata->get('MpesaReceiptNumber');
+            $amount = $metadata->get('Amount');
+            if (!is_string($receipt) || $receipt === '' || !is_numeric($amount)
+                || (int) $amount !== (int) round((float) $order->total_price)) {
+                Log::warning('M-Pesa callback did not match order payment details.', [
+                    'order_id' => $order->id,
+                    'checkout_request_id' => $checkoutRequestId,
+                ]);
+                return response()->json(['ResultCode' => 0, 'ResultDesc' => 'Accepted']);
+            }
+        }
+
+        if ($order->payment_status === 'paid') {
+            return response()->json(['ResultCode' => 0, 'ResultDesc' => 'Accepted']);
+        }
 
         $order->update([
             'payment_status' => $resultCode === 0 ? 'paid' : 'failed',
@@ -268,11 +312,12 @@ class OrderController extends Controller
     }
  public function destroy($id)
 {
-    $order = Order::findOrFail($id);
+    $customerId = session('customer_id');
+    abort_unless($customerId, 403);
+    $order = Order::where('customer_id', $customerId)->findOrFail($id);
 
-    // Optional: only allow deletion if status is pending
-    if ($order->status !== 'pending') {
-        return back()->with('error', 'Delivered orders cannot be deleted.');
+    if ($order->status !== 'pending' || $order->payment_status !== 'unpaid') {
+        return back()->with('error', 'Only unpaid, pending orders can be deleted.');
     }
 
     $order->delete();

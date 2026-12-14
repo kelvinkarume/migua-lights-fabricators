@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\SaleDetail;
 use Carbon\Carbon;
 use DB;
 
@@ -12,29 +11,31 @@ class SalesReportController extends Controller
 {
     public function salesReport(Request $request)
     {
-        $filterType = $request->filter ?? 'day';
-        $date = $request->date ?? Carbon::now()->toDateString();
+        $validated = $request->validate([
+            'filter' => 'nullable|in:day,week,month,year',
+            'date' => 'nullable|date',
+        ]);
+        $filterType = $validated['filter'] ?? 'day';
+        $date = Carbon::parse($validated['date'] ?? now()->toDateString());
+        $start = (clone $date)->startOfDay();
+        $end = (clone $date)->endOfDay();
 
-        $query = SaleDetail::query();
-
-        // join with sizes and types
-        $query->join('product_sizes', 'sale_details.product_size_id', '=', 'product_sizes.id')
-              ->join('product_types', 'product_sizes.product_type_id', '=', 'product_types.id');
-
-        // apply filter
-        if ($filterType == 'day') {
-            $query->whereDate('sale_details.created_at', $date);
-        } elseif ($filterType == 'week') {
-            $query->whereBetween('sale_details.created_at', [
-                Carbon::parse($date)->startOfWeek(),
-                Carbon::parse($date)->endOfWeek()
-            ]);
-        } elseif ($filterType == 'month') {
-            $query->whereMonth('sale_details.created_at', Carbon::parse($date)->month)
-                  ->whereYear('sale_details.created_at', Carbon::parse($date)->year);
-        } elseif ($filterType == 'year') {
-            $query->whereYear('sale_details.created_at', Carbon::parse($date)->year);
+        if ($filterType === 'week') {
+            $start = (clone $date)->startOfWeek();
+            $end = (clone $date)->endOfWeek();
+        } elseif ($filterType === 'month') {
+            $start = (clone $date)->startOfMonth();
+            $end = (clone $date)->endOfMonth();
+        } elseif ($filterType === 'year') {
+            $start = (clone $date)->startOfYear();
+            $end = (clone $date)->endOfYear();
         }
+
+        $query = DB::table('sales')
+              ->join('sale_details', 'sales.id', '=', 'sale_details.sale_id')
+              ->join('product_sizes', 'sale_details.product_size_id', '=', 'product_sizes.id')
+              ->join('product_types', 'product_sizes.product_type_id', '=', 'product_types.id');
+        $query->whereBetween('sales.sales_date', [$start->toDateString(), $end->toDateString()]);
 
         // totals per size
         $perSize = (clone $query)->select(
@@ -59,7 +60,8 @@ class SalesReportController extends Controller
         return view('admin.reports.sales', [
             'perSize' => $perSize,
             'filterType' => $filterType,
-            'date' => $date,
+            'date' => $date->toDateString(),
+            'periodLabel' => $start->format('d M Y') . ' to ' . $end->format('d M Y'),
             'totalMetreQty' => $totals->metre_total_qty ?? 0,
             'totalAdapterQty' => $totals->adapter_total_qty ?? 0,
             'totalMetreAmount' => $totals->metre_total_amount ?? 0,

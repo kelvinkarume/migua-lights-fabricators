@@ -1,5 +1,8 @@
 @extends('layouts.public')
 
+@section('title', 'Contact Migua Fabricators')
+@section('description', 'Get in touch with Migua Fabricators about lighting, electrical products, fabrication and installation support.')
+
 @section('content')
 
 <style>

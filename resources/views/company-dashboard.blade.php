@@ -1,5 +1,8 @@
 @extends('layouts.public')
 
+@section('title', 'Lighting and Electrical Product Catalogue')
+@section('description', 'Browse Migua Fabricators lighting, electrical and hardware products, with descriptions and prices.')
+
 @section('content')
 <a href="{{ route('home') }}" class="btn btn-outline-primary floating-back-btn">
     <i class="bi bi-arrow-left-circle"></i> Back to Home
@@ -121,7 +124,10 @@
     @foreach($products as $product)
         <div class="col-md-3" data-aos="fade-up">
             <div class="card product-card">
-                <img src="{{ asset('images/'.$product['image']) }}" class="card-img-top product-img">
+                <picture>
+                    <source srcset="{{ asset('images/'.pathinfo($product['image'], PATHINFO_FILENAME).'.webp') }}" type="image/webp">
+                    <img src="{{ asset('images/'.$product['image']) }}" class="card-img-top product-img" alt="{{ $product['name'] }}" loading="lazy" decoding="async">
+                </picture>
                 <div class="card-body text-center">
                     <h6>{{ $product['name'] }}</h6>
                     <p class="small">{{ $product['description'] }}</p>

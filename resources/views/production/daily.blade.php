@@ -106,11 +106,11 @@
                                     <a href="{{ route('production.edit', $prod->id) }}" class="btn btn-primary btn-sm">
                                         Edit
                                     </a>
-                                    <a href="{{ route('production.delete', $prod->id) }}"
-                                       class="btn btn-danger btn-sm"
-                                       onclick="return confirm('Are you sure you want to delete this record?')">
-                                        Delete
-                                    </a>
+                                    <form action="{{ route('production.delete', $prod->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this record?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                    </form>
                                 </td>
                             </tr>
                         @endforeach
